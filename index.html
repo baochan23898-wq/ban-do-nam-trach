@@ -93,3 +93,26 @@
 </script>
 </body>
 </html>
+// Các điểm trong xã
+const locations = [
+  {
+    name: "Công an xã Nam Trạch",
+    coords: [17.587635, 106.563542],
+    description: "Trụ sở Công an xã Nam Trạch.",
+  },
+  {
+    name: "UBND xã Nam Trạch",
+    coords: [17.588907, 106.562111],
+    description: "Trụ sở UBND xã Nam Trạch.",
+  },
+  {
+    name: "Chợ cá Nhân Trạch",
+    coords: [17.588013, 106.567419],
+    description: "Khu chợ cá ven biển Nhân Trạch.",
+  }
+];
+// Hiển thị các marker
+locations.forEach(loc => {
+  const marker = L.marker(loc.coords).addTo(map);
+  marker.bindPopup(`<b>${loc.name}</b><br>${loc.description}`);
+});
